@@ -8,42 +8,18 @@ Documentation = "https://github.com/masinag/allsat-cnf"
 Repository = "https://github.com/masinag/allsat-cnf"
 
 [project]
-authors = [
-    { name = "Gabriele Masina" }
-]
+authors = [{ name = "Gabriele Masina" }]
 name = "allsat_cnf"
 version = "1.0"
 description = "CNF encodings for AllSAT and AllSMT"
 readme = "README.md"
 requires-python = ">=3.10"
 keywords = ["allsat", "allsmt", "cnf", "sat", "smt"]
-classifiers = [
-    "Programming Language :: Python :: 3",
-]
+classifiers = ["Programming Language :: Python :: 3"]
 
 dependencies = [
-    "PySMT >= 0.9.6.dev53", # mathsat version >= 5.6.7
+  "PySMT >= 0.10.0", # mathsat version >= 5.6.7
 ]
 
 [project.optional-dependencies]
-dev = [
-    "pytest",
-    "pytest-cov",
-    "pytest-benchmark",
-    "pytest-runner",
-]
-
-benchmark = [
-    "circuitgraph >= 0.2.0",
-    "GitPython",
-    "matplotlib",
-    "numpy",
-    "pandas",
-    "psutil>=5.9.4",
-    "wmipa @ git+https://github.com/unitn-sml/wmi-pa@0028b7757#egg=wmipa",
-    "wmibench @ git+https://github.com/unitn-sml/wmi-benchmarks@8327da8#egg=wmibench",
-]
-
-
-
-
+dev = ["pytest", "pytest-cov", "pytest-runner"]

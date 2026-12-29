@@ -11,6 +11,7 @@ Gabriele Masina, Giuseppe Spallitta and Roberto Sebastiani, JAIR.<br/>
 [Code for the long version](https://github.com/masinag/allsat-cnf/releases/tag/JAIR25)<br/>
 
 ## Zenodo Repositories
+
 - [Source Code](https://doi.org/10.5281/zenodo.14033422)
 - [Experimental Results](https://doi.org/10.5281/zenodo.14035595)
 
@@ -42,21 +43,11 @@ pysmt-install --msat
 
 Then see the `examples/` folder for usage examples.
 
-For running the benchmarks, also install the `[benchmark]` extra:
-
-```bash
-pip install -e ".[benchmark]"
-```
-
 For development, install the `[dev]` extra:
 
 ```bash
 pip install -e ".[dev]"
 ```
-
-## Run benchmarks
-
-See the README.md in the `benchmark/` directory.
 
 ## Run examples
 
@@ -70,4 +61,24 @@ python3 examples/example0.py
 
 ```bash
 pytest test/
-``` 
+```
+
+## Run benchmarks
+
+The `[benchmark]` extra and paper benchmarks, including the original WMIPA
+EUF encoding, now live on `legacy-benchmarks`. The library on `main` uses
+upstream PySMT.
+Use a separate worktree and virtual environment for the benchmarks because
+`wmibench` installs a PySMT fork.
+
+```bash
+git fetch origin
+git worktree add ../allsat-cnf-benchmarks legacy-benchmarks
+cd ../allsat-cnf-benchmarks
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[benchmark]"
+pysmt-install --msat
+```
+
+See `benchmark/README.md` in that worktree for the experiment scripts.
